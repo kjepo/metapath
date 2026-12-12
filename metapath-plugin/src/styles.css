@@ -18,7 +18,7 @@ body {
   bottom: 0;
   display: flex;
   flex-direction: column;
-  padding: 10px 10px 0 10px;
+  padding: 10px 10px 8px 10px;
 }
 
 .phead {
