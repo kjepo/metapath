@@ -28,11 +28,14 @@ To build the `.ccx` yourself after changing the code, run `./build.sh` in
 1. **Draw the points.** Click the pen button in the panel (it picks the Pen
    tool and starts a new path), then click the points the curve should pass
    through. There is no need to drag handles: plain clicks are enough.
-2. **Select the path** in the Paths panel. A new drawing is Photoshop's
-   temporary *Work Path*; that is fine.
-3. **Click _Open path_ or _Closed path_.** metapath adds a new path,
+2. **Click _Open path_ or _Closed path_.** metapath uses the path you just
+   drew (Photoshop's temporary *Work Path*) and adds a new path,
    *&lt;name&gt; metapath*, with the curve. Your own path is never changed, and
    each build is one undo step.
+
+To build from an older, saved path instead, select it in the Paths panel
+first. A path is only required to be selected when the document has several
+paths and no Work Path.
 
 The handles you do draw are kept as wishes for the curve:
 

@@ -78,6 +78,15 @@ function snapshot(path) {
   return { name: path.name, subs };
 }
 
+/* With no path selected: the Work Path (almost always what was just drawn),
+   else the only path. -1 if that does not settle it. */
+function defaultPathIndex(doc) {
+  const WORK = constants.PathKind && constants.PathKind.WORKPATH;
+  for (let i = 0; i < doc.pathItems.length; i++)
+    if (WORK !== undefined && doc.pathItems[i].kind === WORK) return i;
+  return doc.pathItems.length === 1 ? 0 : -1;
+}
+
 /* Snapshots of the sources of the results built in this session. */
 const sources = new Map();
 const sourceKey = (doc, resultName) => doc.id + "|" + resultName;
@@ -89,10 +98,8 @@ const RESULT = /^(.*) metapath( \d+)?$/;
 async function findSource(doc) {
   if (doc.pathItems.length === 0) throw new Error("The document has no paths.");
   let idx = await activePathIndex();
-  if (idx < 0 || idx >= doc.pathItems.length) {
-    if (doc.pathItems.length === 1) idx = 0;
-    else throw new Error("Select a path in the Paths panel first.");
-  }
+  if (idx < 0 || idx >= doc.pathItems.length) idx = defaultPathIndex(doc);
+  if (idx < 0) throw new Error("Select a path in the Paths panel first.");
   const sel = doc.pathItems[idx];
   const known = sources.get(sourceKey(doc, sel.name));
   if (known) return known;
