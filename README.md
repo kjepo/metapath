@@ -10,11 +10,18 @@ curve through them that looks the way a person would draw it.
 
 ### Install
 
-Run `./build.sh` in `metapath-plugin/` to make `metapath.ccx`, then
-double-click it; the Creative Cloud installer adds it to Photoshop (2022,
-version 23.3, or later). The panel is under **Plugins > metapath**. If the
-installer refuses an unsigned plugin, load `metapath-plugin/src/manifest.json`
-with Adobe's UXP Developer Tool instead.
+1. Download [`metapath.ccx`](https://github.com/kjepo/metapath/raw/main/metapath-plugin/metapath.ccx)
+   (it is `metapath-plugin/metapath.ccx` in this repository).
+2. Double-click it. The Creative Cloud installer adds it to Photoshop
+   (2022, version 23.3, or later).
+3. Open the panel from **Plugins > metapath**.
+
+If the installer refuses the plugin because it is not from the Marketplace,
+load `metapath-plugin/src/manifest.json` with Adobe's UXP Developer Tool
+instead (*Add Plugin*, then *Load*).
+
+To build the `.ccx` yourself after changing the code, run `./build.sh` in
+`metapath-plugin/`; it replaces `metapath-plugin/metapath.ccx`.
 
 ### Use
 
@@ -60,7 +67,8 @@ Photoshop has thrown the temporary Work Path away.
 
 ### Files
 
-- `metapath-plugin/` - the UXP panel: `src/` (manifest, HTML, CSS,
+- `metapath-plugin/metapath.ccx` - the plugin, ready to install.
+- `metapath-plugin/` - its source: `src/` (manifest, HTML, CSS,
   `main.js`, icons) and `build.sh`, which packs it with the curve code
   into `metapath.ccx`.
 - `hobby.jsx` - the curve code, and also a stand-alone ExtendScript

@@ -6,5 +6,4 @@
 !/metapath-plugin/
 !/docs/
 /metapath-plugin/build/
-/metapath-plugin/*.ccx
 .DS_Store
