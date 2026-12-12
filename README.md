@@ -4,7 +4,7 @@ Hobby's curve algorithm, the one MetaFont and MetaPost use, for Photoshop
 paths. Click a few points with the Pen tool, press a button, and get a smooth
 curve through them that looks the way a person would draw it.
 
-![The metapath panel next to a curve it built](docs/screenshot.png)
+![The metapath panel](docs/screenshot.png)
 
 ## How the plugin works
 
