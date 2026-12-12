@@ -6,6 +6,27 @@ curve through them that looks the way a person would draw it.
 
 ![The metapath panel next to a closed curve it built](docs/screenshot.png)
 
+## Contents
+
+- [How the plugin works](#how-the-plugin-works)
+  - [Install](#install)
+  - [Use](#use)
+  - [Options](#options)
+  - [Files](#files)
+- [The mathematics](#the-mathematics)
+  - [Notation](#notation)
+  - [Handle lengths: the velocity function](#handle-lengths-the-velocity-function)
+  - [Choosing the angles: mock curvature](#choosing-the-angles-mock-curvature)
+    - [The linear system](#the-linear-system)
+    - [End conditions](#end-conditions)
+    - [Corners and fixed directions split the path](#corners-and-fixed-directions-split-the-path)
+  - [Solving the equations](#solving-the-equations)
+    - [Open runs: the Thomas algorithm](#open-runs-the-thomas-algorithm)
+    - [Closed paths: Sherman–Morrison](#closed-paths-shermanmorrison)
+  - [No bulges: `tension atleast` (MetaPost's `...`)](#no-bulges-tension-atleast-metaposts-)
+  - [Verification](#verification)
+  - [References](#references)
+
 ## How the plugin works
 
 ### Install
