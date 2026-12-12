@@ -21,7 +21,7 @@ const $ = (id) => document.getElementById(id);
 
 /* ---------- settings ---------- */
 
-const DEFAULTS = { tension: 1, curl: 1, atleast: false, replace: true, stroke: false, fill: false };
+const DEFAULTS = { tension: 1, curl: 1, atleast: false, ignoreHandles: false, replace: true, stroke: false, fill: false };
 let settings = Object.assign({}, DEFAULTS);
 try {
   Object.assign(settings, JSON.parse(localStorage.getItem("metapath.settings") || "{}"));
@@ -122,6 +122,8 @@ function buildSubpaths(snap, closedMode) {
     const nodes = sp.pts.map((pp) => {
       const hIn = xy(IN_HANDLE_IS_RIGHT ? pp.right : pp.left);
       const hOut = xy(IN_HANDLE_IS_RIGHT ? pp.left : pp.right);
+      /* Ignore handles: every point free, e.g. for Curvature Pen paths */
+      if (settings.ignoreHandles) return H.node(xy(pp.anchor), null, null, false);
       return H.nodeFromHandles(xy(pp.anchor), hIn, hOut);
     });
     const res = H.metapath(nodes, closedMode, opts);
@@ -273,6 +275,7 @@ function bindCheckbox(id, rerunOnChange) {
 bindSlider("tension", 2);
 bindSlider("curl", 1);
 bindCheckbox("atleast", true);
+bindCheckbox("ignoreHandles", true);
 bindCheckbox("replace", false);
 bindCheckbox("stroke", true);
 bindCheckbox("fill", true);

@@ -37,6 +37,7 @@
 var TENSION = 1.0;      /* >= 0.75, as in MetaPost */
 var ATLEAST = false;    /* true = MetaPost's "...": no bulges */
 var CURL = 1.0;         /* end curl of open runs, >= 0 */
+var IGNORE_HANDLES = false; /* true = every point free (e.g. Curvature Pen paths) */
 
 /* Photoshop stores the handle pointing back toward the previous anchor in
    rightDirection and the one toward the next anchor in leftDirection (this is
@@ -342,7 +343,8 @@ function main() {
         var pp = sp.pathPoints[j];
         var hIn = xy(IN_HANDLE_IS_RIGHT ? pp.rightDirection : pp.leftDirection);
         var hOut = xy(IN_HANDLE_IS_RIGHT ? pp.leftDirection : pp.rightDirection);
-        nodes.push(nodeFromHandles(xy(pp.anchor), hIn, hOut));
+        nodes.push(IGNORE_HANDLES ? node(xy(pp.anchor), null, null, false)
+                                  : nodeFromHandles(xy(pp.anchor), hIn, hOut));
       }
       var res = metapath(nodes, sp.closed, opts);
       if (res.nodes.length === 0) continue;

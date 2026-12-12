@@ -12,6 +12,7 @@ curve through them that looks the way a person would draw it.
   - [Install](#install)
   - [Use](#use)
   - [Options](#options)
+  - [metapath and the Curvature Pen](#metapath-and-the-curvature-pen)
   - [Files](#files)
 - [The mathematics](#the-mathematics)
   - [Notation](#notation)
@@ -76,6 +77,7 @@ The handles you do draw are kept as wishes for the curve:
 | **Tension** (0.75–4) | How tightly the curve hugs the straight lines between the points. 1 is MetaPost's default. |
 | **End curl** (0–4) | How the free ends of an open path bend: 0 straightens them, 1 (default) makes the end segment a circular arc, higher values hook them. |
 | **No bulges** | MetaPost's `...`: each segment stays inside the triangle of its chord and tangents, so no bulges or extra wiggles. |
+| **Ignore handles** | Treat every point as a free point, whatever handles it has. Use it on paths drawn with the Curvature Pen (see below). |
 | **Replace previous result** | Rebuild the last result in place instead of adding a new path. With this on, moving a slider or ticking a box updates the curve at once. |
 | **Stroke with brush** | Stroke the result with the current brush and foreground colour, on a new layer named like the path. |
 | **Fill with foreground** | Fill the result with the foreground colour, on that layer. |
@@ -89,6 +91,27 @@ and the settings are remembered between sessions. metapath keeps a copy of the
 points you drew, so it can rebuild a result with new options even after
 Photoshop has thrown the temporary Work Path away.
 
+### metapath and the Curvature Pen
+
+Photoshop's Curvature Pen tool also draws a smooth curve through clicked
+points. The two differ in what decides the shape and what you can change:
+
+| | Curvature Pen | metapath |
+|---|---|---|
+| Works | live, while drawing; drag points to reshape | builds a new path from your points; options update it in place |
+| Curve | Adobe's own, undocumented method | Hobby's, solved for the whole path at once; identical to MetaPost |
+| Shape controls | none: only moving or adding points changes it | tension, end curl, no bulges |
+| Corners | double-click a point | Alt-drag a handle, or one handle |
+| Fixed direction at a point | not without converting the point | drag a handle while drawing |
+| Stroke and fill | from the Paths panel | optional, on a new layer |
+
+The Curvature Pen gives every point handles. metapath normally reads drawn
+handles as fixed directions, so on a Curvature Pen path it would keep the
+Curvature Pen's directions and only change the handle lengths. Tick **Ignore
+handles** to let metapath choose the directions too: place and adjust the
+points with the Curvature Pen, then use metapath's tension and curl on exactly
+those points.
+
 ### Files
 
 - `metapath-plugin/metapath.ccx` - the plugin, ready to install.
@@ -97,7 +120,7 @@ Photoshop has thrown the temporary Work Path away.
   into `metapath.ccx`.
 - `hobby.jsx` - the curve code, and also a stand-alone ExtendScript
   (File > Scripts > Browse...) that does the same with constants for the
-  options.
+  options (`TENSION`, `ATLEAST`, `CURL`, `IGNORE_HANDLES`).
 - `docs/` - the screenshot and the diagrams; `node docs/diagrams.js`
   redraws the diagrams with the same curve code.
 
