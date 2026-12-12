@@ -171,7 +171,7 @@ unknowns are two angles per point, both measured from the chords:
 ![Chords, turning angle and tangent angles at a point](docs/notation.svg)
 
 At a smooth point the incoming and outgoing directions are the same, so
-$\arg d_{k-1} - \varphi_k = \arg d_k + \theta_k$:
+$\arg(d_{k-1}) - \varphi_k = \arg(d_k) + \theta_k$:
 
 ```math
 \theta_k + \varphi_k + \psi_k = 0 . \tag{1}
@@ -302,8 +302,8 @@ a circular arc. Curl 0 makes the ends straighter; large curl makes them curl in.
 A single segment with curl at both ends is a straight line.
 
 **Given direction.** If the drawn handle fixes the direction $\omega$ at an
-end, the equation is simply $\theta_0 = \omega - \arg d_0$ (or
-$\varphi_n = \arg d_{n-1} - \omega$ at the far end), wrapped into $(-\pi, \pi]$.
+end, the equation is simply $\theta_0 = \omega - \arg(d_0)$ (or
+$\varphi_n = \arg(d_{n-1}) - \omega$ at the far end), wrapped into $(-\pi, \pi]$.
 
 ### Corners and fixed directions split the path
 
