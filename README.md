@@ -82,6 +82,11 @@ The handles you do draw are kept as wishes for the curve:
 | **Stroke with brush** | Stroke the result with the current brush and foreground colour, on a new layer named like the path. |
 | **Fill with foreground** | Fill the result with the foreground colour, on that layer. |
 
+For precise values, type into the box next to a slider (Enter applies it), or
+use ↑/↓ there to step by 0.01 (curl: 0.1), with Shift for ten times that.
+Double-click a slider's name to reset it. The tension slider is logarithmic,
+so the range 0.75–1.5, where most of the change happens, gets more room.
+
 ![The same points with four tensions](docs/tension.svg)
 
 ![The same points with four end curls](docs/curl.svg)
