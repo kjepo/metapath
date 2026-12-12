@@ -1,0 +1,176 @@
+/*
+ * metapath -- styles, in the style of the KP Save panel (~/src/ps-save).
+ * UXP's CSS subset: flexbox, explicit colours on every text element,
+ * no `gap`.
+ */
+
+body {
+  color: var(--uxp-host-text-color, #e6e6e6);
+  font-size: 12px;
+  margin: 0;
+}
+
+.panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 10px 0 10px;
+}
+
+.phead {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  padding: 4px 0 12px 0;
+}
+
+/* A dark rounded box, like the panel's search field. */
+.pbox {
+  background-color: #1e1e1e;
+  border: 1px solid #3a3a3a;
+  border-radius: 5px;
+}
+
+.pbtn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 30px;
+  padding: 0 10px;
+  margin-bottom: 8px;
+}
+
+.pbtn:hover {
+  background-color: #383838;
+  border-color: #6a6a6a;
+}
+
+.pbtn:active {
+  background-color: #4b5f80;
+  border-color: #4b5f80;
+}
+
+.plabel {
+  margin-left: 10px;
+  font-size: 12px;
+  color: #e8e8e8;
+}
+
+.phelp {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.ptool {
+  width: 30px;
+  height: 28px;
+  flex-shrink: 0;
+  margin-right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ptool:hover {
+  background-color: #383838;
+  border-color: #6a6a6a;
+}
+
+.phelptext {
+  flex: 1;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--uxp-host-text-color-secondary, #a8a8a8);
+}
+
+.psection {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid #3a3a3a;
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 28px;
+  margin-bottom: 2px;
+}
+
+.lbl {
+  width: 56px;
+  min-width: 56px;
+  flex-shrink: 0;
+  margin-right: 8px;
+  font-size: 12px;
+  color: var(--uxp-host-text-color-secondary, #b4b4b4);
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.val {
+  width: 32px;
+  min-width: 32px;
+  margin-left: 8px;
+  font-size: 12px;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--uxp-host-text-color, #e6e6e6);
+}
+
+.crow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 24px;
+}
+
+.check {
+  font-size: 12px;
+  color: var(--uxp-host-text-color, #e6e6e6);
+}
+
+.pfill {
+  flex: 1;
+}
+
+.pstatus {
+  font-size: 11px;
+  color: var(--uxp-host-text-color-secondary, #a8a8a8);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding-top: 6px;
+}
+
+.pstatus.error {
+  color: #e0493e;
+}
+
+.pfoot {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 32px;
+}
+
+.pversion {
+  font-size: 11px;
+  color: #9a9a9a;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.panel.busy .pbtn {
+  opacity: 0.5;
+}

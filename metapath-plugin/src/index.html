@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="panel" class="panel">
+    <div class="phead"><img src="icons/metapath.svg" width="152" height="22" /></div>
+    <div class="phelp">
+      <div id="pen" class="pbox ptool" title="Pen tool (P)"><img src="icons/pen.svg" width="16" height="16" /></div>
+      <div class="phelptext">Draw a path with the Pen tool: click for a free point, drag to set the curve's direction, Alt-drag a handle for a corner. Then select the path and click a button below.</div>
+    </div>
+    <div id="open" class="pbox pbtn" title="Rebuild the selected path as open Hobby curves">
+      <img src="icons/open.svg" width="20" height="16" /><span class="plabel">Open path</span>
+    </div>
+    <div id="closed" class="pbox pbtn" title="Rebuild the selected path as closed Hobby curves">
+      <img src="icons/closed.svg" width="20" height="16" /><span class="plabel">Closed path</span>
+    </div>
+
+    <div class="psection">
+      <div class="row" title="How tightly the curve hugs the straight lines between points (MetaPost: tension)">
+        <div class="lbl">Tension</div>
+        <input id="tension" type="range" min="0.75" max="4" step="0.05" class="grow" />
+        <div id="tensionVal" class="val"></div>
+      </div>
+      <div class="row" title="How much open ends curl: 0 = straight ends (MetaPost: curl)">
+        <div class="lbl">End curl</div>
+        <input id="curl" type="range" min="0" max="4" step="0.1" class="grow" />
+        <div id="curlVal" class="val"></div>
+      </div>
+      <div class="crow" title="Keep the curve inside the triangle of each chord: no bulges or extra wiggles (MetaPost: ...)">
+        <sp-checkbox id="atleast" class="check">No bulges</sp-checkbox>
+      </div>
+      <div class="crow" title="Replace the last result for this path instead of adding a new one; changing an option then updates it">
+        <sp-checkbox id="replace" class="check">Replace previous result</sp-checkbox>
+      </div>
+      <div class="crow" title="Stroke the result with the current brush and foreground colour, on its own layer">
+        <sp-checkbox id="stroke" class="check">Stroke with brush</sp-checkbox>
+      </div>
+      <div class="crow" title="Fill the result with the foreground colour, on its own layer">
+        <sp-checkbox id="fill" class="check">Fill with foreground</sp-checkbox>
+      </div>
+    </div>
+
+    <div class="pfill"></div>
+    <div id="pStatus" class="pstatus"></div>
+    <div class="pfoot"><div class="pfill"></div><div id="pVersion" class="pversion"></div></div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

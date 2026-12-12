@@ -1,0 +1,9 @@
+# This folder holds other experiments; only metapath is tracked.
+/*
+!/.gitignore
+!/README.md
+!/hobby.jsx
+!/metapath-plugin/
+/metapath-plugin/build/
+/metapath-plugin/*.ccx
+.DS_Store
