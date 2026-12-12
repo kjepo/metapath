@@ -247,19 +247,59 @@ async function selectPenTool() {
 
 /* ---------- UI ---------- */
 
-function bindSlider(id, digits) {
-  const input = $(id), label = $(id + "Val");
-  input.value = settings[id];
-  label.textContent = Number(settings[id]).toFixed(digits);
-  input.addEventListener("input", () => {
-    label.textContent = Number(input.value).toFixed(digits);
-  });
-  input.addEventListener("change", () => {
-    settings[id] = Number(input.value);
-    label.textContent = settings[id].toFixed(digits);
+/* Each slider runs 0..1000; a scale maps that to the setting and back.
+   Tension uses a logarithmic scale so 0.75..1.5, where most of the change
+   happens, gets a fair share of the slider. Typed values may go past the
+   slider's end (up to max). */
+const SCALES = {
+  tension: { min: 0.75, end: 4, max: 10, step: 0.01, digits: 2,
+             toValue: p => 0.75 * Math.pow(4 / 0.75, p / 1000),
+             toPos: v => 1000 * Math.log(v / 0.75) / Math.log(4 / 0.75) },
+  curl:    { min: 0, end: 4, max: 10, step: 0.1, digits: 1,
+             toValue: p => 4 * p / 1000,
+             toPos: v => 1000 * v / 4 }
+};
+
+function bindSlider(id) {
+  const sc = SCALES[id], slider = $(id), field = $(id + "Val"), label = $(id + "Lbl");
+  const snap = v => Number(Math.min(sc.max, Math.max(sc.min, Math.round(v / sc.step) * sc.step)).toFixed(sc.digits));
+  const show = v => {
+    field.value = v.toFixed(sc.digits);
+    slider.value = Math.min(1000, Math.max(0, sc.toPos(v)));
+  };
+  const commit = v => {
+    v = snap(v);
+    show(v);
+    if (Math.abs(v - settings[id]) < 1e-9) return;
+    settings[id] = v;
     saveSettings();
     rerun();
+  };
+
+  show(settings[id]);
+  slider.addEventListener("input", () => {
+    field.value = snap(sc.toValue(Number(slider.value))).toFixed(sc.digits);
   });
+  slider.addEventListener("change", () => commit(sc.toValue(Number(slider.value))));
+  field.addEventListener("change", () => {
+    const v = parseFloat(String(field.value).replace(",", "."));
+    if (isFinite(v)) commit(v); else show(settings[id]);
+  });
+  field.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      const v = parseFloat(String(field.value).replace(",", "."));
+      if (isFinite(v)) commit(v); else show(settings[id]);
+      field.blur();
+    } else if (e.key === "Escape") {
+      show(settings[id]);
+      field.blur();
+    } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+      e.preventDefault();
+      const d = (e.key === "ArrowUp" ? 1 : -1) * sc.step * (e.shiftKey ? 10 : 1);
+      commit(settings[id] + d);
+    }
+  });
+  label.addEventListener("dblclick", () => commit(DEFAULTS[id]));
 }
 
 function bindCheckbox(id, rerunOnChange) {
@@ -272,8 +312,8 @@ function bindCheckbox(id, rerunOnChange) {
   });
 }
 
-bindSlider("tension", 2);
-bindSlider("curl", 1);
+bindSlider("tension");
+bindSlider("curl");
 bindCheckbox("atleast", true);
 bindCheckbox("ignoreHandles", true);
 bindCheckbox("replace", false);

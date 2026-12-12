@@ -20,14 +20,14 @@
 
     <div class="psection">
       <div class="row" title="How tightly the curve hugs the straight lines between points (MetaPost: tension)">
-        <div class="lbl">Tension</div>
-        <input id="tension" type="range" min="0.75" max="4" step="0.05" class="grow" />
-        <div id="tensionVal" class="val"></div>
+        <div class="lbl" id="tensionLbl" title="Double-click to reset">Tension</div>
+        <input id="tension" type="range" min="0" max="1000" step="1" class="grow" />
+        <input id="tensionVal" type="text" class="val" />
       </div>
       <div class="row" title="How much open ends curl: 0 = straight ends (MetaPost: curl)">
-        <div class="lbl">End curl</div>
-        <input id="curl" type="range" min="0" max="4" step="0.1" class="grow" />
-        <div id="curlVal" class="val"></div>
+        <div class="lbl" id="curlLbl" title="Double-click to reset">End curl</div>
+        <input id="curl" type="range" min="0" max="1000" step="1" class="grow" />
+        <input id="curlVal" type="text" class="val" />
       </div>
       <div class="crow" title="Keep the curve inside the triangle of each chord: no bulges or extra wiggles (MetaPost: ...)">
         <sp-checkbox id="atleast" class="check">No bulges</sp-checkbox>

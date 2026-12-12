@@ -74,8 +74,8 @@ The handles you do draw are kept as wishes for the curve:
 
 | Option | What it does |
 |---|---|
-| **Tension** (0.75–4) | How tightly the curve hugs the straight lines between the points. 1 is MetaPost's default. |
-| **End curl** (0–4) | How the free ends of an open path bend: 0 straightens them, 1 (default) makes the end segment a circular arc, higher values hook them. |
+| **Tension** (0.75–10) | How tightly the curve hugs the straight lines between the points. 1 is MetaPost's default. |
+| **End curl** (0–10) | How the free ends of an open path bend: 0 straightens them, 1 (default) makes the end segment a circular arc, higher values hook them. |
 | **No bulges** | MetaPost's `...`: each segment stays inside the triangle of its chord and tangents, so no bulges or extra wiggles. |
 | **Ignore handles** | Treat every point as a free point, whatever handles it has. Use it on paths drawn with the Curvature Pen (see below). |
 | **Replace previous result** | Rebuild the last result in place instead of adding a new path. With this on, moving a slider or ticking a box updates the curve at once. |
