@@ -31,10 +31,10 @@ The problem: given points $z_0, z_1, \dots, z_n$, draw a curve through them
 that looks the way a person would draw it, with no further input. Photoshop
 paths are cubic Bézier curves, so the curve between $z_k$ and $z_{k+1}$ is
 
-$$
+```math
 B(t) = (1-t)^3 z_k + 3(1-t)^2 t\, u_k + 3(1-t)t^2\, v_{k+1} + t^3 z_{k+1},
 \qquad 0 \le t \le 1,
-$$
+```
 
 and the whole job is choosing the two control points (handles) $u_k$ and
 $v_{k+1}$ of every segment. John Hobby's answer (1986), used by MetaFont and
@@ -51,25 +51,25 @@ angle, which changes no equation.
 
 For each chord and each point:
 
-$$
+```math
 d_k = z_{k+1} - z_k, \qquad \ell_k = |d_k|, \qquad
 \psi_k = \arg\frac{d_k}{d_{k-1}}
-$$
+```
 
 $\psi_k$ is how much the polygon through the points turns at $z_k$. The
 unknowns are two angles per point, both measured from the chords:
 
-- $\theta_k$: the curve leaves $z_k$ in direction $d_k\, e^{i\theta_k}$,
+- $\theta_k$: the curve leaves $z_k$ in direction $d_k  e^{i\theta_k}$,
   that is $\theta_k$ to the left of the next chord;
-- $\varphi_k$: the curve arrives at $z_k$ in direction $d_{k-1}\, e^{-i\varphi_k}$,
+- $\varphi_k$: the curve arrives at $z_k$ in direction $d_{k-1}  e^{-i\varphi_k}$,
   that is $\varphi_k$ to the right of the previous chord.
 
 At a smooth point the incoming and outgoing directions are the same, so
 $\arg d_{k-1} - \varphi_k = \arg d_k + \theta_k$:
 
-$$
+```math
 \theta_k + \varphi_k + \psi_k = 0 . \tag{1}
-$$
+```
 
 ## Handle lengths: the velocity function
 
@@ -77,32 +77,32 @@ Given the two end angles of a segment, Hobby chose the handle lengths so that
 a circular arc comes out almost exactly circular and straight lines come out
 straight:
 
-$$
+```math
 u_k = z_k + \rho_k\, d_k\, e^{i\theta_k}, \qquad
 v_{k+1} = z_{k+1} - \sigma_{k+1}\, d_k\, e^{-i\varphi_{k+1}},
-$$
+```
 
-$$
+```math
 \rho_k = \frac{f(\theta_k, \varphi_{k+1})}{\alpha_k}, \qquad
 \sigma_{k+1} = \frac{f(\varphi_{k+1}, \theta_k)}{\beta_{k+1}},
-$$
+```
 
-$$
+```math
 f(\theta, \varphi) =
 \frac{2 + \sqrt 2\,(\sin\theta - \tfrac1{16}\sin\varphi)
                    (\sin\varphi - \tfrac1{16}\sin\theta)
                    (\cos\theta - \cos\varphi)}
      {3\left(1 + \tfrac12(\sqrt5 - 1)\cos\theta + \tfrac12(3 - \sqrt5)\cos\varphi\right)} .
-$$
+```
 
 $\alpha_k$ is the tension leaving $z_k$ and $\beta_{k+1}$ the tension
 arriving at $z_{k+1}$ (metapath uses one tension $T$ for both). Higher tension
 means shorter handles and a curve that hugs the chords. As in MetaFont, the
 ratio is capped at 4. Two checks: for $\theta = \varphi = 0$, $f = 1/3$, which
 puts the handles at a third of a straight chord; for the four corners of a
-square ($\theta = \varphi = -45^\circ$) it gives handles of $0.3905\,\ell$,
+square ($\theta = \varphi = -45^\circ$) it gives handles of $0.3905 \ell$,
 exactly the standard Bézier approximation of a circle,
-$\tfrac43\tan(\pi/8)\,R$.
+$\tfrac43\tan(\pi/8) R$.
 
 This function is `velocity` in `hobby.jsx`.
 
@@ -116,19 +116,19 @@ cubic gives for small angles: put the chord on the x-axis, so the curve is
 $y(x)$ on $[0, \ell]$ with $y'(0) = \theta$ and $y'(\ell) = -\varphi$; a cubic
 with those slopes has
 
-$$
+```math
 y''(0) = \frac{2\varphi - 4\theta}{\ell}, \qquad
 y''(\ell) = \frac{2\theta - 4\varphi}{\ell}.
-$$
+```
 
 With tensions $\alpha$ (leaving) and $\beta$ (arriving), and dropping the
 common factor 2, the mock curvatures at the two ends of a segment are
 
-$$
+```math
 \kappa_{\text{start}} = \frac{\varphi/\beta - (3 - 1/\beta)\,\theta}{\alpha^2\,\ell},
 \qquad
 \kappa_{\text{end}} = \frac{\theta/\alpha - (3 - 1/\alpha)\,\varphi}{\beta^2\,\ell}.
-$$
+```
 
 For $\alpha = \beta = 1$ these are $(\varphi - 2\theta)/\ell$ and
 $(\theta - 2\varphi)/\ell$. Tension appears as $1/\alpha$: getting that wrong
@@ -140,26 +140,26 @@ Equal mock curvature on the two sides of $z_k$ (end of segment $k-1$, start of
 segment $k$), with (1) used to replace every $\varphi$ by $-\theta - \psi$,
 gives one linear equation per free point:
 
-$$
+```math
 A_k\,\theta_{k-1} + (B_k + C_k)\,\theta_k + D_k\,\theta_{k+1}
 = -B_k\,\psi_k - D_k\,\psi_{k+1}, \tag{2}
-$$
+```
 
-$$
+```math
 A_k = \frac{1}{\alpha_{k-1}\beta_k^2\,\ell_{k-1}}, \quad
 B_k = \frac{3 - 1/\alpha_{k-1}}{\beta_k^2\,\ell_{k-1}}, \quad
 C_k = \frac{3 - 1/\beta_{k+1}}{\alpha_k^2\,\ell_k}, \quad
 D_k = \frac{1}{\beta_{k+1}\alpha_k^2\,\ell_k}.
-$$
+```
 
 For tension 1, multiplied through by $\ell_{k-1}\ell_k$, this is the equation
 derived by hand in `polar.jsx`, the original five-point script this project
 grew from (not in this repository):
 
-$$
+```math
 \ell_k\,\theta_{k-1} + 2(\ell_{k-1} + \ell_k)\,\theta_k + \ell_{k-1}\,\theta_{k+1}
 = -2\ell_k\,\psi_k - \ell_{k-1}\,\psi_{k+1}.
-$$
+```
 
 Each equation involves only three neighbouring unknowns, so the matrix is
 **tridiagonal**. It is also **strictly diagonally dominant** when the tension
@@ -174,20 +174,20 @@ An open run of points needs one more equation at each end.
 **Curl.** With no direction given, the curvature at the end point is made
 proportional to the curvature at its neighbour on the same segment, with
 factor $\gamma$ (the *curl*, default 1):
-$\kappa_{\text{start}} = \gamma\,\kappa_{\text{end}}$ on the first segment, and
+$\kappa_{\text{start}} = \gamma \kappa_{\text{end}}$ on the first segment, and
 the reverse on the last. Multiplied by $\alpha^2\beta^2$:
 
-$$
+```math
 \text{start:}\quad
 -\bigl(3\beta^2 - \beta + \gamma\alpha\bigr)\,\theta_0
 + \bigl(\beta + \gamma(3\alpha^2 - \alpha)\bigr)\,\varphi_1 = 0,
-$$
+```
 
-$$
+```math
 \text{end:}\quad
 \bigl(\alpha + \gamma(3\beta^2 - \beta)\bigr)\,\theta_{n-1}
 - \bigl(3\alpha^2 - \alpha + \gamma\beta\bigr)\,\varphi_n = 0 .
-$$
+```
 
 For tension 1 and curl 1 both say $\theta_0 = \varphi_1$: the end segment is
 a circular arc. Curl 0 makes the ends straighter; large curl makes them curl in.
@@ -220,17 +220,17 @@ A tridiagonal system with sub-diagonal $a_i$, diagonal $b_i$, super-diagonal
 $c_i$ and right-hand side $r_i$ is solved by Gaussian elimination that only
 touches the three diagonals. A forward sweep:
 
-$$
+```math
 c'_0 = \frac{c_0}{b_0}, \quad r'_0 = \frac{r_0}{b_0}, \qquad
 c'_i = \frac{c_i}{b_i - a_i c'_{i-1}}, \quad
 r'_i = \frac{r_i - a_i r'_{i-1}}{b_i - a_i c'_{i-1}},
-$$
+```
 
 then back-substitution:
 
-$$
+```math
 x_{n} = r'_{n}, \qquad x_i = r'_i - c'_i\,x_{i+1}.
-$$
+```
 
 That is $O(n)$ work instead of the $O(n^3)$ of general Gaussian elimination
 (as `polar.jsx` did), so a path with hundreds of points is instant. No
@@ -243,21 +243,21 @@ For a closed path without breaks, equation (2) at $z_0$ involves
 $\theta_{n-1}$ and the one at $z_{n-1}$ involves $\theta_0$, so the matrix $M$
 is tridiagonal plus two corner entries, $\beta = M_{0,n-1}$ and
 $\alpha = M_{n-1,0}$. Write it as a tridiagonal matrix plus a rank-one
-correction, $M = T + u\,v^{\mathsf T}$ with $\gamma = -b_0$ and
+correction, $M = T + u v^{\mathsf T}$ with $\gamma = -b_0$ and
 
-$$
+```math
 u = (\gamma, 0, \dots, 0, \alpha)^{\mathsf T}, \qquad
 v = (1, 0, \dots, 0, \beta/\gamma)^{\mathsf T},
-$$
+```
 
 where $T$ is $M$ without the corners and with two diagonal entries changed:
 $b_0 - \gamma$ and $b_{n-1} - \alpha\beta/\gamma$. The Sherman–Morrison
 formula then gives the solution of $Mx = r$ from two tridiagonal solves:
 
-$$
+```math
 T y = r, \qquad T q = u, \qquad
 x = y - \frac{v \cdot y}{1 + v \cdot q}\; q .
-$$
+```
 
 Choosing $\gamma = -b_0$ keeps $b_0 - \gamma$ away from cancellation.
 Still $O(n)$. (`solveCyclic` in `hobby.jsx`; *Numerical Recipes* §2.7, `cyclic`.)
@@ -265,14 +265,14 @@ Still $O(n)$. (`solveCyclic` in `hobby.jsx`; *Numerical Recipes* §2.7, `cyclic`
 ## No bulges: `tension atleast` (MetaPost's `...`)
 
 With θ and φ on the same side of the chord, the two tangent lines meet at a
-point $P$, and the segment stays inside the triangle $z_k\,P\,z_{k+1}$ (no
+point $P$, and the segment stays inside the triangle $z_k P z_{k+1}$ (no
 bulge, no inflection) if the handles do not reach past $P$. By the law of
 sines that bounds the handle ratios:
 
-$$
+```math
 \rho \le \frac{\sin\varphi}{\sin(\theta + \varphi)}, \qquad
 \sigma \le \frac{\sin\theta}{\sin(\theta + \varphi)} .
-$$
+```
 
 "No bulges" clips $\rho$ and $\sigma$ to these limits, exactly as MetaFont's
 `set_controls` does (with the same tiny safety factor $1 + 2^{-16}$). The
