@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" viewBox="0 0 720 380">
+<rect width="720" height="380" rx="10" fill="#ffffff"/>
+<polygon points="150,110 360,70 470,210 300,330 110,270" fill="none" stroke="#9a9a9a" stroke-dasharray="5 5"/>
+<path d="M150.0 110.0 C233.1 57.9 263.0 54.8 360.0 70.0 C455.5 84.9 490.3 120.6 470.0 210.0 C447.8 307.7 403.1 317.4 300.0 330.0 C204.3 341.7 164.9 347.0 110.0 270.0 C60.4 200.5 74.9 157.0 150.0 110.0 Z" fill="none" stroke="#2f6fb5" stroke-width="2.2"/>
+<path d="M150.0 110.0 C206.8 59.2 287.3 46.4 360.0 70.0 C425.5 91.2 478.6 144.9 470.0 210.0 C460.1 284.8 379.3 319.0 300.0 330.0 C225.9 340.3 144.5 332.9 110.0 270.0 C80.8 216.7 103.2 151.8 150.0 110.0 Z" fill="none" stroke="#1f1f1f" stroke-width="2.2"/>
+<path d="M150.0 110.0 C186.5 73.6 311.6 51.5 360.0 70.0 C402.2 86.2 474.4 166.9 470.0 210.0 C464.8 260.1 353.3 322.4 300.0 330.0 C250.1 337.1 131.5 312.9 110.0 270.0 C92.1 234.3 120.9 139.1 150.0 110.0 Z" fill="none" stroke="#a8843c" stroke-width="2.2"/>
+<path d="M150.0 110.0 C167.8 91.1 335.8 60.0 360.0 70.0 C380.7 78.6 471.9 188.6 470.0 210.0 C467.8 235.1 326.8 326.1 300.0 330.0 C274.9 333.6 120.4 291.6 110.0 270.0 C101.4 252.1 136.0 124.8 150.0 110.0 Z" fill="none" stroke="#c8443a" stroke-width="2.2"/>
+<circle cx="150.0" cy="110.0" r="4.5" fill="#1f1f1f"/>
+<circle cx="360.0" cy="70.0" r="4.5" fill="#1f1f1f"/>
+<circle cx="470.0" cy="210.0" r="4.5" fill="#1f1f1f"/>
+<circle cx="300.0" cy="330.0" r="4.5" fill="#1f1f1f"/>
+<circle cx="110.0" cy="270.0" r="4.5" fill="#1f1f1f"/>
+<line x1="540.0" y1="110.0" x2="575.0" y2="110.0" stroke="#2f6fb5" stroke-width="3"/>
+<text x="585.0" y="115.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#333" text-anchor="start"><tspan>tension 0.75</tspan></text>
+<line x1="540.0" y1="138.0" x2="575.0" y2="138.0" stroke="#1f1f1f" stroke-width="3"/>
+<text x="585.0" y="143.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#333" text-anchor="start"><tspan>tension 1</tspan></text>
+<line x1="540.0" y1="166.0" x2="575.0" y2="166.0" stroke="#a8843c" stroke-width="3"/>
+<text x="585.0" y="171.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#333" text-anchor="start"><tspan>tension 1.5</tspan></text>
+<line x1="540.0" y1="194.0" x2="575.0" y2="194.0" stroke="#c8443a" stroke-width="3"/>
+<text x="585.0" y="199.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#333" text-anchor="start"><tspan>tension 3</tspan></text>
+<text x="540.0" y="250.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#777" text-anchor="start"><tspan>Higher tension pulls the</tspan></text>
+<text x="540.0" y="268.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#777" text-anchor="start"><tspan>curve toward the polygon.</tspan></text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="278" viewBox="0 0 950 278">
+<rect width="950" height="278" rx="10" fill="#ffffff"/>
+<line x1="43.0" y1="170.0" x2="130.0" y2="75.0" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="130.0" y1="75.0" x2="217.0" y2="170.0" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M43.0 170.0 C38.5 118.9 78.7 75.0 130.0 75.0 C181.3 75.0 221.5 118.9 217.0 170.0" fill="none" stroke="#1f1f1f" stroke-width="2.2"/>
+<rect x="39.5" y="166.5" width="7" height="7" fill="#1f1f1f"/>
+<rect x="126.5" y="71.5" width="7" height="7" fill="#1f1f1f"/>
+<rect x="213.5" y="166.5" width="7" height="7" fill="#1f1f1f"/>
+<text x="130.0" y="238.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#333" text-anchor="middle"><tspan>click</tspan></text>
+<text x="130.0" y="258.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#777" text-anchor="middle"><tspan>free point</tspan></text>
+<line x1="243.0" y1="40.0" x2="243.0" y2="210.0" stroke="#e3e3e3" stroke-width="1"/>
+<line x1="273.0" y1="170.0" x2="360.0" y2="75.0" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="360.0" y1="75.0" x2="447.0" y2="170.0" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M273.0 170.0 C254.0 115.0 303.6 60.9 360.0 75.0 C405.4 86.3 439.7 123.7 447.0 170.0" fill="none" stroke="#1f1f1f" stroke-width="2.2"/>
+<line x1="360.0" y1="75.0" x2="327.0" y2="66.8" stroke="#2f6fb5" stroke-width="1.6"/>
+<circle cx="327.0" cy="66.8" r="3.5" fill="#2f6fb5"/>
+<line x1="360.0" y1="75.0" x2="393.0" y2="83.2" stroke="#2f6fb5" stroke-width="1.6"/>
+<circle cx="393.0" cy="83.2" r="3.5" fill="#2f6fb5"/>
+<rect x="269.5" y="166.5" width="7" height="7" fill="#1f1f1f"/>
+<rect x="356.5" y="71.5" width="7" height="7" fill="#1f1f1f"/>
+<rect x="443.5" y="166.5" width="7" height="7" fill="#1f1f1f"/>
+<text x="360.0" y="238.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#333" text-anchor="middle"><tspan>drag</tspan></text>
+<text x="360.0" y="258.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#777" text-anchor="middle"><tspan>fixed direction</tspan></text>
+<line x1="473.0" y1="40.0" x2="473.0" y2="210.0" stroke="#e3e3e3" stroke-width="1"/>
+<line x1="503.0" y1="170.0" x2="590.0" y2="75.0" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="590.0" y1="75.0" x2="677.0" y2="170.0" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M503.0 170.0 C507.1 122.3 542.8 83.3 590.0 75.0 C601.8 119.0 634.2 154.4 677.0 170.0" fill="none" stroke="#1f1f1f" stroke-width="2.2"/>
+<line x1="590.0" y1="75.0" x2="556.5" y2="80.9" stroke="#2f6fb5" stroke-width="1.6"/>
+<circle cx="556.5" cy="80.9" r="3.5" fill="#2f6fb5"/>
+<line x1="590.0" y1="75.0" x2="598.8" y2="107.8" stroke="#2f6fb5" stroke-width="1.6"/>
+<circle cx="598.8" cy="107.8" r="3.5" fill="#2f6fb5"/>
+<rect x="499.5" y="166.5" width="7" height="7" fill="#1f1f1f"/>
+<rect x="586.5" y="71.5" width="7" height="7" fill="#1f1f1f"/>
+<rect x="673.5" y="166.5" width="7" height="7" fill="#1f1f1f"/>
+<text x="590.0" y="238.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#333" text-anchor="middle"><tspan>Alt-drag a handle</tspan></text>
+<text x="590.0" y="258.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#777" text-anchor="middle"><tspan>corner, both sides fixed</tspan></text>
+<line x1="703.0" y1="40.0" x2="703.0" y2="210.0" stroke="#e3e3e3" stroke-width="1"/>
+<line x1="733.0" y1="170.0" x2="820.0" y2="75.0" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="820.0" y1="75.0" x2="907.0" y2="170.0" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M733.0 170.0 C762.0 138.3 791.0 106.7 820.0 75.0 C867.2 83.3 902.9 122.3 907.0 170.0" fill="none" stroke="#1f1f1f" stroke-width="2.2"/>
+<line x1="820.0" y1="75.0" x2="853.5" y2="80.9" stroke="#2f6fb5" stroke-width="1.6"/>
+<circle cx="853.5" cy="80.9" r="3.5" fill="#2f6fb5"/>
+<rect x="729.5" y="166.5" width="7" height="7" fill="#1f1f1f"/>
+<rect x="816.5" y="71.5" width="7" height="7" fill="#1f1f1f"/>
+<rect x="903.5" y="166.5" width="7" height="7" fill="#1f1f1f"/>
+<text x="820.0" y="238.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#333" text-anchor="middle"><tspan>one handle</tspan></text>
+<text x="820.0" y="258.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#777" text-anchor="middle"><tspan>corner, other side free</tspan></text>
+<text x="20.0" y="26.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#777" text-anchor="start"><tspan>Pen tool input (blue handles) and the curve metapath builds through the same three points</tspan></text>
+</svg>

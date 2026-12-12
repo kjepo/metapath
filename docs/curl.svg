@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="455" viewBox="0 0 740 455">
+<rect width="740" height="455" rx="10" fill="#ffffff"/>
+<polyline points="150,350 290,170 450,310 590,150" fill="none" stroke="#9a9a9a" stroke-dasharray="5 5"/>
+<path d="M150.0 350.0 C160.5 250.2 207.7 153.0 290.0 170.0 C364.2 185.3 375.4 295.4 450.0 310.0 C526.7 325.0 572.5 238.2 590.0 150.0" fill="none" stroke="#2f6fb5" stroke-width="2.2"/>
+<path d="M150.0 350.0 C86.4 253.9 181.2 132.0 290.0 170.0 C359.4 194.3 380.1 286.6 450.0 310.0 C547.0 342.4 635.0 241.8 590.0 150.0" fill="none" stroke="#1f1f1f" stroke-width="2.2"/>
+<path d="M150.0 350.0 C51.7 286.1 141.0 104.4 290.0 170.0 C356.4 199.2 383.1 281.6 450.0 310.0 C579.1 364.7 667.5 218.4 590.0 150.0" fill="none" stroke="#a8843c" stroke-width="2.2"/>
+<path d="M150.0 350.0 C17.8 335.1 89.0 59.3 290.0 170.0 C352.8 204.6 386.7 276.2 450.0 310.0 C624.0 403.0 696.6 180.1 590.0 150.0" fill="none" stroke="#c8443a" stroke-width="2.2"/>
+<circle cx="150.0" cy="350.0" r="4.5" fill="#1f1f1f"/>
+<circle cx="290.0" cy="170.0" r="4.5" fill="#1f1f1f"/>
+<circle cx="450.0" cy="310.0" r="4.5" fill="#1f1f1f"/>
+<circle cx="590.0" cy="150.0" r="4.5" fill="#1f1f1f"/>
+<line x1="30.0" y1="30.0" x2="62.0" y2="30.0" stroke="#2f6fb5" stroke-width="3"/>
+<text x="70.0" y="35.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#333" text-anchor="start"><tspan>end curl 0</tspan></text>
+<line x1="30.0" y1="54.0" x2="62.0" y2="54.0" stroke="#1f1f1f" stroke-width="3"/>
+<text x="70.0" y="59.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#333" text-anchor="start"><tspan>end curl 1</tspan></text>
+<line x1="30.0" y1="78.0" x2="62.0" y2="78.0" stroke="#a8843c" stroke-width="3"/>
+<text x="70.0" y="83.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#333" text-anchor="start"><tspan>end curl 2</tspan></text>
+<line x1="30.0" y1="102.0" x2="62.0" y2="102.0" stroke="#c8443a" stroke-width="3"/>
+<text x="70.0" y="107.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#333" text-anchor="start"><tspan>end curl 4</tspan></text>
+<text x="30.0" y="435.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#777" text-anchor="start"><tspan>Curl changes only the free ends; the middle segment barely moves.</tspan></text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" height="295" viewBox="0 0 690 295">
+<rect width="690" height="295" rx="10" fill="#ffffff"/>
+<line x1="90.0" y1="200.0" x2="600.0" y2="200.0" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="90.0" y1="200.0" x2="233.7" y2="87.7" stroke="#2f6fb5" stroke-width="1.6"/>
+<line x1="600.0" y1="200.0" x2="432.4" y2="118.2" stroke="#2f6fb5" stroke-width="1.6"/>
+<path d="M90.0 200.0 C233.7 87.7 432.4 118.2 600.0 200.0" fill="none" stroke="#1f1f1f" stroke-width="2.4"/>
+<path d="M152.0 200.0 A62 62 0 0 0 138.9 161.8" fill="none" stroke="#a8843c" stroke-width="1.6"/>
+<path d="M538.0 200.0 A62 62 0 0 1 544.3 172.8" fill="none" stroke="#2f6fb5" stroke-width="1.6"/>
+<text x="170.0" y="182.0" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-style="italic" fill="#a8843c" text-anchor="middle"><tspan>θ</tspan><tspan font-size="12" dy="5">k</tspan></text>
+<text x="518.0" y="190.0" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-style="italic" fill="#2f6fb5" text-anchor="middle"><tspan>φ</tspan><tspan font-size="12" dy="5">k+1</tspan></text>
+<rect x="230.2" y="84.2" width="7" height="7" fill="#2f6fb5"/>
+<rect x="428.9" y="114.7" width="7" height="7" fill="#2f6fb5"/>
+<circle cx="90.0" cy="200.0" r="4.5" fill="#1f1f1f"/>
+<circle cx="600.0" cy="200.0" r="4.5" fill="#1f1f1f"/>
+<text x="90.0" y="230.0" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-style="italic" fill="#333" text-anchor="middle"><tspan>z</tspan><tspan font-size="12" dy="5">k</tspan></text>
+<text x="600.0" y="230.0" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-style="italic" fill="#333" text-anchor="middle"><tspan>z</tspan><tspan font-size="12" dy="5">k+1</tspan></text>
+<text x="227.7" y="73.7" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-style="italic" fill="#2f6fb5" text-anchor="middle"><tspan>u</tspan><tspan font-size="12" dy="5">k</tspan></text>
+<text x="440.4" y="104.2" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-style="italic" fill="#2f6fb5" text-anchor="middle"><tspan>v</tspan><tspan font-size="12" dy="5">k+1</tspan></text>
+<text x="117.8" y="141.9" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-style="italic" fill="#2f6fb5" text-anchor="middle"><tspan>ρ</tspan><tspan font-size="10" dy="5">k</tspan><tspan dy="-5"> ℓ</tspan><tspan font-size="10" dy="5">k</tspan></text>
+<text x="560.2" y="165.1" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-style="italic" fill="#2f6fb5" text-anchor="middle"><tspan>σ</tspan><tspan font-size="10" dy="5">k+1</tspan><tspan dy="-5"> ℓ</tspan><tspan font-size="10" dy="5">k</tspan></text>
+<text x="345.0" y="230.0" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-style="italic" fill="#777" text-anchor="middle"><tspan>d</tspan><tspan font-size="10" dy="5">k</tspan><tspan dy="-5"> ,   ℓ</tspan><tspan font-size="10" dy="5">k</tspan><tspan dy="-5"> = |d</tspan><tspan font-size="10" dy="5">k</tspan><tspan dy="-5">|</tspan></text>
+<text x="345.0" y="272.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#777" text-anchor="middle"><tspan>θ = 38°, φ = 26°, tension 1:  ρ = f(θ, φ) = 0.358,  σ = f(φ, θ) = 0.366</tspan></text>
+</svg>

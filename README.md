@@ -1,27 +1,76 @@
 # metapath
 
-Hobby's curve algorithm (as in MetaFont and MetaPost) for Photoshop paths.
+Hobby's curve algorithm, the one MetaFont and MetaPost use, for Photoshop
+paths. Click a few points with the Pen tool, press a button, and get a smooth
+curve through them that looks the way a person would draw it.
 
-Draw a path with the Pen tool: click for a free point, drag to fix the curve's
-direction there, Alt-drag a handle for a corner. metapath builds a smooth
-curve through the points, with MetaPost's tension, `...` (no bulges) and curl.
+![The metapath panel next to a curve it built](docs/screenshot.png)
 
-- `metapath-plugin/` - UXP panel for Photoshop 23.3+. Run `./build.sh` to
-  make `metapath.ccx`, then double-click it to install.
-- `hobby.jsx` - the same as an ExtendScript (File > Scripts), and the source
-  of the curve maths that `build.sh` packs into the plugin.
+## How the plugin works
+
+### Install
+
+Run `./build.sh` in `metapath-plugin/` to make `metapath.ccx`, then
+double-click it; the Creative Cloud installer adds it to Photoshop (2022,
+version 23.3, or later). The panel is under **Plugins > metapath**. If the
+installer refuses an unsigned plugin, load `metapath-plugin/src/manifest.json`
+with Adobe's UXP Developer Tool instead.
+
+### Use
+
+1. **Draw the points.** Click the pen button in the panel (it picks the Pen
+   tool and starts a new path), then click the points the curve should pass
+   through. There is no need to drag handles: plain clicks are enough.
+2. **Select the path** in the Paths panel. A new drawing is Photoshop's
+   temporary *Work Path*; that is fine.
+3. **Click _Open path_ or _Closed path_.** metapath adds a new path,
+   *&lt;name&gt; metapath*, with the curve. Your own path is never changed, and
+   each build is one undo step.
+
+The handles you do draw are kept as wishes for the curve:
+
+![Pen tool input and the resulting curves](docs/pen.svg)
+
+| Pen tool                           | metapath reads it as                     | MetaPost          |
+|------------------------------------|------------------------------------------|-------------------|
+| click (no handles)                 | free point: the curve picks a direction  | `..z..`           |
+| drag (smooth handles)              | the curve passes in that direction       | `{dir a}z{dir a}` |
+| Alt-drag a handle (broken handles) | corner, each handle fixes its own side   | `{dir a}z{dir b}` |
+| one handle only                    | corner, that side fixed, the other free  | `{dir a}z{curl c}`|
+
+### Options
+
+| Option | What it does |
+|---|---|
+| **Tension** (0.75–4) | How tightly the curve hugs the straight lines between the points. 1 is MetaPost's default. |
+| **End curl** (0–4) | How the free ends of an open path bend: 0 straightens them, 1 (default) makes the end segment a circular arc, higher values hook them. |
+| **No bulges** | MetaPost's `...`: each segment stays inside the triangle of its chord and tangents, so no bulges or extra wiggles. |
+| **Replace previous result** | Rebuild the last result in place instead of adding a new path. With this on, moving a slider or ticking a box updates the curve at once. |
+| **Stroke with brush** | Stroke the result with the current brush and foreground colour, on a new layer named like the path. |
+| **Fill with foreground** | Fill the result with the foreground colour, on that layer. |
+
+![The same points with four tensions](docs/tension.svg)
+
+![The same points with four end curls](docs/curl.svg)
+
+The line at the bottom of the panel reports what happened (red for errors),
+and the settings are remembered between sessions. metapath keeps a copy of the
+points you drew, so it can rebuild a result with new options even after
+Photoshop has thrown the temporary Work Path away.
+
+### Files
+
+- `metapath-plugin/` - the UXP panel: `src/` (manifest, HTML, CSS,
+  `main.js`, icons) and `build.sh`, which packs it with the curve code
+  into `metapath.ccx`.
+- `hobby.jsx` - the curve code, and also a stand-alone ExtendScript
+  (File > Scripts > Browse...) that does the same with constants for the
+  options.
+- `docs/` - the screenshot and the diagrams; `node docs/diagrams.js`
+  redraws the diagrams with the same curve code.
 
 The control points match MetaPost's (`mpost`) for open and closed paths,
 tension, `tension atleast`, curl, given directions and corners.
-
-## How a drawn path is read
-
-| Pen tool                          | Meaning                                  | MetaPost          |
-|-----------------------------------|------------------------------------------|-------------------|
-| click (no handles)                | free point: the curve picks a direction  | `..z..`           |
-| drag (smooth handles)             | the curve passes in that direction       | `{dir a}z{dir a}` |
-| Alt-drag a handle (broken handles)| corner, each handle fixes its own side   | `{dir a}z{dir b}` |
-| one handle only                   | corner, that side fixed, the other curls | `{dir a}z{curl c}`|
 
 ---
 
@@ -64,6 +113,8 @@ unknowns are two angles per point, both measured from the chords:
 - $\varphi_k$: the curve arrives at $z_k$ in direction $d_{k-1}  e^{-i\varphi_k}$,
   that is $\varphi_k$ to the right of the previous chord.
 
+![Chords, turning angle and tangent angles at a point](docs/notation.svg)
+
 At a smooth point the incoming and outgoing directions are the same, so
 $\arg d_{k-1} - \varphi_k = \arg d_k + \theta_k$:
 
@@ -81,6 +132,8 @@ straight:
 u_k = z_k + \rho_k\, d_k\, e^{i\theta_k}, \qquad
 v_{k+1} = z_{k+1} - \sigma_{k+1}\, d_k\, e^{-i\varphi_{k+1}},
 ```
+
+![One Bézier segment and its handles](docs/bezier.svg)
 
 ```math
 \rho_k = \frac{f(\theta_k, \varphi_{k+1})}{\alpha_k}, \qquad
@@ -214,6 +267,8 @@ $\varphi_k = -\theta_k - \psi_k$ at the free interior points.
 
 ## Solving the equations
 
+![Shapes of the two kinds of system](docs/matrix.svg)
+
 ### Open runs: the Thomas algorithm
 
 A tridiagonal system with sub-diagonal $a_i$, diagonal $b_i$, super-diagonal
@@ -273,6 +328,8 @@ sines that bounds the handle ratios:
 \rho \le \frac{\sin\varphi}{\sin(\theta + \varphi)}, \qquad
 \sigma \le \frac{\sin\theta}{\sin(\theta + \varphi)} .
 ```
+
+![The triangle bound with and without No bulges](docs/nobulges.svg)
 
 "No bulges" clips $\rho$ and $\sigma$ to these limits, exactly as MetaFont's
 `set_controls` does (with the same tiny safety factor $1 + 2^{-16}$). The
