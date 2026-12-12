@@ -13,3 +13,286 @@ curve through the points, with MetaPost's tension, `...` (no bulges) and curl.
 
 The control points match MetaPost's (`mpost`) for open and closed paths,
 tension, `tension atleast`, curl, given directions and corners.
+
+## How a drawn path is read
+
+| Pen tool                          | Meaning                                  | MetaPost          |
+|-----------------------------------|------------------------------------------|-------------------|
+| click (no handles)                | free point: the curve picks a direction  | `..z..`           |
+| drag (smooth handles)             | the curve passes in that direction       | `{dir a}z{dir a}` |
+| Alt-drag a handle (broken handles)| corner, each handle fixes its own side   | `{dir a}z{dir b}` |
+| one handle only                   | corner, that side fixed, the other curls | `{dir a}z{curl c}`|
+
+---
+
+# The mathematics
+
+The problem: given points $z_0, z_1, \dots, z_n$, draw a curve through them
+that looks the way a person would draw it, with no further input. Photoshop
+paths are cubic Bézier curves, so the curve between $z_k$ and $z_{k+1}$ is
+
+$$
+B(t) = (1-t)^3 z_k + 3(1-t)^2 t\, u_k + 3(1-t)t^2\, v_{k+1} + t^3 z_{k+1},
+\qquad 0 \le t \le 1,
+$$
+
+and the whole job is choosing the two control points (handles) $u_k$ and
+$v_{k+1}$ of every segment. John Hobby's answer (1986), used by MetaFont and
+MetaPost, splits that choice in two: first decide the **direction** of the
+curve at every point by solving a linear system, then decide **how long**
+each handle is with an explicit formula.
+
+Points are treated as complex numbers $z = x + iy$ throughout, which makes
+rotations simple: multiplying by $e^{i\theta}$ turns a vector by $\theta$.
+The code works in Photoshop's coordinates (y down); that mirrors every
+angle, which changes no equation.
+
+## Notation
+
+For each chord and each point:
+
+$$
+d_k = z_{k+1} - z_k, \qquad \ell_k = |d_k|, \qquad
+\psi_k = \arg\frac{d_k}{d_{k-1}}
+$$
+
+$\psi_k$ is how much the polygon through the points turns at $z_k$. The
+unknowns are two angles per point, both measured from the chords:
+
+- $\theta_k$: the curve leaves $z_k$ in direction $d_k\, e^{i\theta_k}$,
+  that is $\theta_k$ to the left of the next chord;
+- $\varphi_k$: the curve arrives at $z_k$ in direction $d_{k-1}\, e^{-i\varphi_k}$,
+  that is $\varphi_k$ to the right of the previous chord.
+
+At a smooth point the incoming and outgoing directions are the same, so
+$\arg d_{k-1} - \varphi_k = \arg d_k + \theta_k$:
+
+$$
+\theta_k + \varphi_k + \psi_k = 0 . \tag{1}
+$$
+
+## Handle lengths: the velocity function
+
+Given the two end angles of a segment, Hobby chose the handle lengths so that
+a circular arc comes out almost exactly circular and straight lines come out
+straight:
+
+$$
+u_k = z_k + \rho_k\, d_k\, e^{i\theta_k}, \qquad
+v_{k+1} = z_{k+1} - \sigma_{k+1}\, d_k\, e^{-i\varphi_{k+1}},
+$$
+
+$$
+\rho_k = \frac{f(\theta_k, \varphi_{k+1})}{\alpha_k}, \qquad
+\sigma_{k+1} = \frac{f(\varphi_{k+1}, \theta_k)}{\beta_{k+1}},
+$$
+
+$$
+f(\theta, \varphi) =
+\frac{2 + \sqrt 2\,(\sin\theta - \tfrac1{16}\sin\varphi)
+                   (\sin\varphi - \tfrac1{16}\sin\theta)
+                   (\cos\theta - \cos\varphi)}
+     {3\left(1 + \tfrac12(\sqrt5 - 1)\cos\theta + \tfrac12(3 - \sqrt5)\cos\varphi\right)} .
+$$
+
+$\alpha_k$ is the tension leaving $z_k$ and $\beta_{k+1}$ the tension
+arriving at $z_{k+1}$ (metapath uses one tension $T$ for both). Higher tension
+means shorter handles and a curve that hugs the chords. As in MetaFont, the
+ratio is capped at 4. Two checks: for $\theta = \varphi = 0$, $f = 1/3$, which
+puts the handles at a third of a straight chord; for the four corners of a
+square ($\theta = \varphi = -45^\circ$) it gives handles of $0.3905\,\ell$,
+exactly the standard Bézier approximation of a circle,
+$\tfrac43\tan(\pi/8)\,R$.
+
+This function is `velocity` in `hobby.jsx`.
+
+## Choosing the angles: mock curvature
+
+The angles are chosen so that the **curvature is continuous** at every free
+point: the curvature at the end of one segment equals the curvature at the
+start of the next. Exact Bézier curvature is non-linear in the angles, so Hobby
+uses a linear approximation, the *mock curvature*. For tension 1 it is what a
+cubic gives for small angles: put the chord on the x-axis, so the curve is
+$y(x)$ on $[0, \ell]$ with $y'(0) = \theta$ and $y'(\ell) = -\varphi$; a cubic
+with those slopes has
+
+$$
+y''(0) = \frac{2\varphi - 4\theta}{\ell}, \qquad
+y''(\ell) = \frac{2\theta - 4\varphi}{\ell}.
+$$
+
+With tensions $\alpha$ (leaving) and $\beta$ (arriving), and dropping the
+common factor 2, the mock curvatures at the two ends of a segment are
+
+$$
+\kappa_{\text{start}} = \frac{\varphi/\beta - (3 - 1/\beta)\,\theta}{\alpha^2\,\ell},
+\qquad
+\kappa_{\text{end}} = \frac{\theta/\alpha - (3 - 1/\alpha)\,\varphi}{\beta^2\,\ell}.
+$$
+
+For $\alpha = \beta = 1$ these are $(\varphi - 2\theta)/\ell$ and
+$(\theta - 2\varphi)/\ell$. Tension appears as $1/\alpha$: getting that wrong
+was the first bug the MetaPost comparison caught.
+
+### The linear system
+
+Equal mock curvature on the two sides of $z_k$ (end of segment $k-1$, start of
+segment $k$), with (1) used to replace every $\varphi$ by $-\theta - \psi$,
+gives one linear equation per free point:
+
+$$
+A_k\,\theta_{k-1} + (B_k + C_k)\,\theta_k + D_k\,\theta_{k+1}
+= -B_k\,\psi_k - D_k\,\psi_{k+1}, \tag{2}
+$$
+
+$$
+A_k = \frac{1}{\alpha_{k-1}\beta_k^2\,\ell_{k-1}}, \quad
+B_k = \frac{3 - 1/\alpha_{k-1}}{\beta_k^2\,\ell_{k-1}}, \quad
+C_k = \frac{3 - 1/\beta_{k+1}}{\alpha_k^2\,\ell_k}, \quad
+D_k = \frac{1}{\beta_{k+1}\alpha_k^2\,\ell_k}.
+$$
+
+For tension 1, multiplied through by $\ell_{k-1}\ell_k$, this is the equation
+derived by hand in `polar.jsx`, the original five-point script this project
+grew from (not in this repository):
+
+$$
+\ell_k\,\theta_{k-1} + 2(\ell_{k-1} + \ell_k)\,\theta_k + \ell_{k-1}\,\theta_{k+1}
+= -2\ell_k\,\psi_k - \ell_{k-1}\,\psi_{k+1}.
+$$
+
+Each equation involves only three neighbouring unknowns, so the matrix is
+**tridiagonal**. It is also **strictly diagonally dominant** when the tension
+is more than $2/3$: $B_k > A_k$ and $C_k > D_k$ both reduce to
+$3 - 1/T > 1/T$. That is why MetaPost does not allow tension below $3/4$, and
+it is what makes the solvers below safe without pivoting.
+
+### End conditions
+
+An open run of points needs one more equation at each end.
+
+**Curl.** With no direction given, the curvature at the end point is made
+proportional to the curvature at its neighbour on the same segment, with
+factor $\gamma$ (the *curl*, default 1):
+$\kappa_{\text{start}} = \gamma\,\kappa_{\text{end}}$ on the first segment, and
+the reverse on the last. Multiplied by $\alpha^2\beta^2$:
+
+$$
+\text{start:}\quad
+-\bigl(3\beta^2 - \beta + \gamma\alpha\bigr)\,\theta_0
++ \bigl(\beta + \gamma(3\alpha^2 - \alpha)\bigr)\,\varphi_1 = 0,
+$$
+
+$$
+\text{end:}\quad
+\bigl(\alpha + \gamma(3\beta^2 - \beta)\bigr)\,\theta_{n-1}
+- \bigl(3\alpha^2 - \alpha + \gamma\beta\bigr)\,\varphi_n = 0 .
+$$
+
+For tension 1 and curl 1 both say $\theta_0 = \varphi_1$: the end segment is
+a circular arc. Curl 0 makes the ends straighter; large curl makes them curl in.
+A single segment with curl at both ends is a straight line.
+
+**Given direction.** If the drawn handle fixes the direction $\omega$ at an
+end, the equation is simply $\theta_0 = \omega - \arg d_0$ (or
+$\varphi_n = \arg d_{n-1} - \omega$ at the far end), wrapped into $(-\pi, \pi]$.
+
+### Corners and fixed directions split the path
+
+A point with a fixed direction or a corner is a **break**: the system does not
+need an equation there, because the angle on each side is either given or
+comes from a curl condition. metapath walks along the path and solves each run
+between consecutive breaks as an open run with the end conditions above. For a
+closed path that contains a break, the walk starts at the first break and goes
+all the way round to it. A closed path with **no** break has an equation (2)
+at every point and no ends; its matrix wraps around (next section).
+
+Unknowns are $\theta_0, \dots, \theta_{n-1}$ and, for the last point of an open
+run, one extra unknown $x_n = -\varphi_n$, so every run is a square
+$(n+1) \times (n+1)$ tridiagonal system. Afterwards
+$\varphi_k = -\theta_k - \psi_k$ at the free interior points.
+
+## Solving the equations
+
+### Open runs: the Thomas algorithm
+
+A tridiagonal system with sub-diagonal $a_i$, diagonal $b_i$, super-diagonal
+$c_i$ and right-hand side $r_i$ is solved by Gaussian elimination that only
+touches the three diagonals. A forward sweep:
+
+$$
+c'_0 = \frac{c_0}{b_0}, \quad r'_0 = \frac{r_0}{b_0}, \qquad
+c'_i = \frac{c_i}{b_i - a_i c'_{i-1}}, \quad
+r'_i = \frac{r_i - a_i r'_{i-1}}{b_i - a_i c'_{i-1}},
+$$
+
+then back-substitution:
+
+$$
+x_{n} = r'_{n}, \qquad x_i = r'_i - c'_i\,x_{i+1}.
+$$
+
+That is $O(n)$ work instead of the $O(n^3)$ of general Gaussian elimination
+(as `polar.jsx` did), so a path with hundreds of points is instant. No
+pivoting is needed because of the diagonal dominance above.
+(`solveTridiagonal` in `hobby.jsx`; *Numerical Recipes* §2.4, `tridag`.)
+
+### Closed paths: Sherman–Morrison
+
+For a closed path without breaks, equation (2) at $z_0$ involves
+$\theta_{n-1}$ and the one at $z_{n-1}$ involves $\theta_0$, so the matrix $M$
+is tridiagonal plus two corner entries, $\beta = M_{0,n-1}$ and
+$\alpha = M_{n-1,0}$. Write it as a tridiagonal matrix plus a rank-one
+correction, $M = T + u\,v^{\mathsf T}$ with $\gamma = -b_0$ and
+
+$$
+u = (\gamma, 0, \dots, 0, \alpha)^{\mathsf T}, \qquad
+v = (1, 0, \dots, 0, \beta/\gamma)^{\mathsf T},
+$$
+
+where $T$ is $M$ without the corners and with two diagonal entries changed:
+$b_0 - \gamma$ and $b_{n-1} - \alpha\beta/\gamma$. The Sherman–Morrison
+formula then gives the solution of $Mx = r$ from two tridiagonal solves:
+
+$$
+T y = r, \qquad T q = u, \qquad
+x = y - \frac{v \cdot y}{1 + v \cdot q}\; q .
+$$
+
+Choosing $\gamma = -b_0$ keeps $b_0 - \gamma$ away from cancellation.
+Still $O(n)$. (`solveCyclic` in `hobby.jsx`; *Numerical Recipes* §2.7, `cyclic`.)
+
+## No bulges: `tension atleast` (MetaPost's `...`)
+
+With θ and φ on the same side of the chord, the two tangent lines meet at a
+point $P$, and the segment stays inside the triangle $z_k\,P\,z_{k+1}$ (no
+bulge, no inflection) if the handles do not reach past $P$. By the law of
+sines that bounds the handle ratios:
+
+$$
+\rho \le \frac{\sin\varphi}{\sin(\theta + \varphi)}, \qquad
+\sigma \le \frac{\sin\theta}{\sin(\theta + \varphi)} .
+$$
+
+"No bulges" clips $\rho$ and $\sigma$ to these limits, exactly as MetaFont's
+`set_controls` does (with the same tiny safety factor $1 + 2^{-16}$). The
+angles themselves are unchanged.
+
+## Verification
+
+Every combination above was compared with MetaPost: the same points were
+written as a MetaPost path (`..tension T..`, `..tension atleast T..`,
+`{curl c}`, `{dir a}`, corners as `{dir a}z{dir b}` and `{curl c}z{curl c}`,
+open and `..cycle`), `mpost` printed its `postcontrol` and `precontrol` points,
+and metapath's control points were checked against them. Over 60 paths and
+547 points, all agree to within $10^{-4}$ relative, which is MetaPost's own
+printing precision.
+
+## References
+
+- John D. Hobby, *Smooth, easy to compute interpolating splines*,
+  Discrete & Computational Geometry 1 (1986), 123–140.
+- Donald E. Knuth, *The METAFONTbook*, chapter 14 ("Paths"), and
+  *METAFONT: The Program*, the part on choosing control points.
+- W. H. Press et al., *Numerical Recipes*, §2.4 (tridiagonal systems) and
+  §2.7 (cyclic tridiagonal systems, Sherman–Morrison).
