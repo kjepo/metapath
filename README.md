@@ -128,6 +128,10 @@ those points.
   options (`TENSION`, `ATLEAST`, `CURL`, `IGNORE_HANDLES`).
 - `docs/` - the screenshot and the diagrams; `node docs/diagrams.js`
   redraws the diagrams with the same curve code.
+- `tests/` - `node tests/metapost.js` compares every control point with
+  MetaPost's (needs `mpost`, from TeX Live or MacTeX);
+  `metapath-plugin/build.sh && node tests/plugin.js` runs the panel's code
+  against a fake Photoshop.
 
 The control points match MetaPost's (`mpost`) for open and closed paths,
 tension, `tension atleast`, curl, given directions and corners.
